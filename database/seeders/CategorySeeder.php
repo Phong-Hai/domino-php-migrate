@@ -25,7 +25,7 @@ class CategorySeeder extends Seeder
                 'updated_at' => now(),
             ],
             [
-                'category_name' => 'Carnivores',
+                'category_name' => 'Meat Lovers',
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
