@@ -15,8 +15,8 @@
         <div class="container_menu">
             <div class="container_menu_left">
                 <ul>
-                    <a href="index"><li><img src="{{ asset('image/domino_logo.png') }}" width="65" height="65"></li></a>
-                    <a href="index"><li>Home</li></a>
+                    <a href="/"><li><img src="{{ asset('image/domino_logo.png') }}" width="65" height="65"></li></a>
+                    <a href="/"><li>Home</li></a>
                     <a href="menu"><li>Menu</li></a>
                     <a href="cart"><li>Order</li></a>
                     <a href="contact"><li>Contact</li></a>
