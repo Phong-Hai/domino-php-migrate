@@ -1,63 +1,54 @@
+<!-- resources/views/account.blade.php -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registration Form</title>
+    <title>Account</title>
     <link rel="stylesheet" href="{{ asset('css/account.css') }}">
+    <link rel="stylesheet" href="css/account.css">
+
 </head>
 <body>
-    <form action="" method="post" id="registrationForm">
-        <img id="domino_logo" src="{{ asset('image/domino_logo.png') }}">
-        <p>All user information will be collected by Domino's Pizza <br>All right will be legally reserved</p>
-        <hr>
-        <h3><b>Registration</b></h3>
-        <hr>     
-        <!-- <div class="row" style="display: flex;">
-            <label for="rdType">
-                <input type="radio" name="rdType" id="rdType" checked> &nbsp;Personal
-            </label>
-            <label for="rdType">
-                <input type="radio" name="rdType" id="rdType"> &nbsp;Company
-            </label>
-        </div> -->
-        <br>
-        <div class="row">            
-            <input type="text" autocomplete="off" name="txtEmail" id="txtEmail" placeholder="Email *">
-        </div>
-        <div class="row">
-            
-            <input type="text" autocomplete="off" name="txtName" id="txtName" placeholder="Name *">
-        </div>
-        <div class="row">
-            
-            <input type="number" autocomplete="off" name="txtPhoneNum" id="txtPhoneNum" placeholder="Phone Number *">
-        </div>
-        <div class="row" style="display: flex;">
-            <label for="rdGender">
-                <input type="radio" name="rdGender" id="rdGender"> &nbsp;Male
-            </label>
-            <label for="rdGender">
-                <input type="radio" checked name="rdGender" id="rdGender"> &nbsp;Female
-            </label>
-            <label for="rdGender">
-                <input type="radio" checked name="rdGender" id="rdGender"> &nbsp;Not given
-            </label>
-        </div>
-        <div class="row">
-            
-            <input type="password" name="txtPassword" id="txtPassword" placeholder="Password *"
-             >
-        </div>
-        <div class="row">
-            
-            <input type="password" name="txtConfirm" id="txtConfirm" placeholder="Confirm your password *">
-        </div>
-        <br>
-        <hr>
-        <br>
-        <input type="button" value="Sign Up" name="buttonSubmit" id="buttonSubmit">
-    </form>
+<div class="container">
+    <div class="tabs">
+        <button class="tablinks active" onclick="openTab(event, 'Login')">Login</button>
+        <button class="tablinks" onclick="openTab(event, 'Signup')">Signup</button>
+    </div>
+
+    <div id="Login" class="tabcontent" style="display:block;">
+        <form id="loginForm" method="POST" action="{{ route('login') }}">
+            @csrf
+            <h2>Login</h2>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+    <div id="Signup" class="tabcontent">
+        <form id="signupForm" method="POST" action="{{ route('signup') }}">
+            @csrf
+            <h2>Signup</h2>
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <input type="password" name="password_confirmation" placeholder="Confirm Password" required>
+            <button type="submit">Signup</button>
+        </form>
+    </div>
+</div>
+
+<script src="{{ asset('js/account_validation.js') }}"></script>
+<script>
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tabcontent");
+        for (i = 0; i < tabcontent.length; i++) { tabcontent[i].style.display = "none"; }
+        tablinks = document.getElementsByClassName("tablinks");
+        for (i = 0; i < tablinks.length; i++) { tablinks[i].className = tablinks[i].className.replace(" active", ""); }
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active";
+    }
+</script>
 </body>
 </html>
-<script src="{{ asset('js/account_validation.js') }}"></script>

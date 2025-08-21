@@ -13,18 +13,18 @@
         <div class="container_menu">
             <div class="container_menu_left">
                 <ul>
-                    <a href="/"><li><img src="{{ asset('image/domino_logo.png') }}" width="65px" height="65px"></li></a>
-                    <a href="/"><li>Home</li></a>
-                    <a href="menu"><li>Menu</li></a>
-                    <a href="cart"><li>Order</li></a>
-                    <a href="contact"><li>Contact</li></a>
+                    <a href="{{ url('/') }}"><li><img src="{{ asset('image/domino_logo.png') }}" width="65px" height="65px"></li></a>
+                    <a href="{{ url('/') }}"><li>Home</li></a>
+                    <a href="{{ url('menu') }}"><li>Menu</li></a>
+                    <a href="{{ url('cart') }}"><li>Order</li></a>
+                    <a href="{{ url('contact') }}"><li>Contact</li></a>
                 </ul>             
             </div>
             <div class="container_menu_right">
                 <ul>
                     <li><p id="numberItemInCart">0</p></li>
-                    <li><a href="cart"><img src="{{ asset('icon/cart.png') }}" width="25px" height="25px"></a></li>
-                    <li><a href="account"><img src="{{ asset('icon/user.png') }}" width="23px" height="23px"></a></li>                      
+                    <li><a href="{{ url('cart') }}"><img src="{{ asset('icon/cart.png') }}" width="25px" height="25px"></a></li>
+                    <li><a href="{{ url('account') }}"><img src="{{ asset('icon/user.png') }}" width="23px" height="23px"></a></li>                      
                 </ul>
             </div>
         </div>
