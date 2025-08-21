@@ -18,9 +18,9 @@ class UserController extends Controller
         // Validate the request data
         // Laravel will handle the UNIQUE constraint validation and redirect back automatically
         $request->validate([
-            'txtEmail' => 'required|email|unique:users,email',
+            'txtEmail' => 'required|email|unique:user,email',
             'txtName' => 'required|string|max:255',
-            'txtPhoneNum' => 'required|numeric|unique:users,phone',
+            'txtPhoneNum' => 'required|numeric|unique:user,phone',
             'txtPassword' => 'required|string|min:8|confirmed',
         ]);
 

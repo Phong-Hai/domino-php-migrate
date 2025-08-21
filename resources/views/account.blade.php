@@ -33,7 +33,7 @@
             <div class="dashboard-content">
                 <h1>Welcome, {{ auth()->user()->name }}!</h1>
                 <p>You have successfully logged in.</p>
-                <a href="{{ route('logout') }}">Logout</a>
+                <a href="{{ route('menu') }}">Browse Our Menu</a>
             </div>
         @else
             {{-- User is a guest, show login/registration forms --}}

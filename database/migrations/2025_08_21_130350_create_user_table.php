@@ -11,15 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('user', function (Blueprint $table) {
+       Schema::create('user', function (Blueprint $table) {
             $table->id();
             $table->string('email')->unique();
             $table->string('name');
             $table->string('phone')->nullable();
             $table->enum('gender', ['Male', 'Female', 'Other', 'Not given'])->default('Not given');
             $table->string('password');
-            $table->timestamps(); // created_at & updated_at
+            $table->timestamps();
         });
+
     }
 
     /**
