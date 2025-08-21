@@ -54,10 +54,10 @@
                 <hr>
                 <br>
                 <div class="row">
-                    <input type="email" id="txtEmail" name="loginEmail" placeholder="Email *" required>
+                    <input type="email" id="loginEmail" name="loginEmail" placeholder="Email *" required>
                 </div>
                 <div class="row">
-                    <input type="password" id="txtPassword" name="loginPassword" placeholder="Password *" required>
+                    <input type="password" id="loginPassword" name="loginPassword" placeholder="Password *" required>
                 </div>
                 <br><hr><br>
                 <input type="submit" value="Log In">

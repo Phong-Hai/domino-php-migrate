@@ -145,6 +145,12 @@ body {
     background-repeat: no-repeat;
     background-position: 15px center;
 }
+#loginEmail {
+    background-image: url("../image/mail.png");
+    background-size: 20px;
+    background-repeat: no-repeat;
+    background-position: 15px center;
+}
 #txtName {
     background-image: url("../image/user.png");
     background-size: 20px;
@@ -158,6 +164,12 @@ body {
     background-position: 15px center;
 }
 #txtPassword {
+    background-image: url("../image/padlock.png");
+    background-size: 20px;
+    background-repeat: no-repeat;
+    background-position: 15px center;
+}
+#loginPassword {
     background-image: url("../image/padlock.png");
     background-size: 20px;
     background-repeat: no-repeat;
