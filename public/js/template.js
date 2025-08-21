@@ -137,7 +137,7 @@ function displayCartItems() {
                 <div class="total-section">
                     <h2>Total: $${total.toFixed(2)}</h2>
                     <div class="cart-actions">
-                        <button class="continue-shopping" onclick="window.location.href='menu.html'">Continue Shopping</button>
+                        <button class="continue-shopping" onclick="window.location.href='menu'">Continue Shopping</button>
                         <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
                         <button class="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
                     </div>
