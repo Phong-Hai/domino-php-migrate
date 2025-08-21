@@ -4,6 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MenuController;
 use App\Models\Category;
 
+use App\Http\Controllers\AuthController; // or your controller
+use App\Http\Controllers\UserController;
+
 Route::get('/', function () {
     return view('index');
 })->name('');
@@ -24,3 +27,5 @@ Route::get('/menu', function () {
 Route::get('/account', function () {
     return view('account');
 })->name('account');
+
+Route::post('/signup', [UserController::class, 'signup'])->name('signup');

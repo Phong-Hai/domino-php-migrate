@@ -7,57 +7,57 @@
     <link rel="stylesheet" href="{{ asset('css/account.css') }}">
 </head>
 <body>
-    <form action="" method="post" id="registrationForm">
+    {{-- Show success message --}}
+    @if(session('success'))
+        <p style="color: green;">{{ session('success') }}</p>
+    @endif
+
+    {{-- Show validation errors --}}
+    @if ($errors->any())
+        <div style="color: red;">
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <form action="{{ route('signup') }}" method="POST" id="registrationForm">
+        @csrf
         <img id="domino_logo" src="{{ asset('image/domino_logo.png') }}">
-        <p>All user information will be collected by Domino's Pizza <br>All right will be legally reserved</p>
+        <p>All user information will be collected by Domino's Pizza <br>All rights legally reserved</p>
         <hr>
         <h3><b>Registration</b></h3>
         <hr>     
-        <!-- <div class="row" style="display: flex;">
-            <label for="rdType">
-                <input type="radio" name="rdType" id="rdType" checked> &nbsp;Personal
-            </label>
-            <label for="rdType">
-                <input type="radio" name="rdType" id="rdType"> &nbsp;Company
-            </label>
-        </div> -->
         <br>
+
         <div class="row">            
-            <input type="text" autocomplete="off" name="txtEmail" id="txtEmail" placeholder="Email *">
+            <input type="email" name="txtEmail" placeholder="Email *" required>
         </div>
         <div class="row">
-            
-            <input type="text" autocomplete="off" name="txtName" id="txtName" placeholder="Name *">
+            <input type="text" name="txtName" placeholder="Name *" required>
         </div>
         <div class="row">
-            
-            <input type="number" autocomplete="off" name="txtPhoneNum" id="txtPhoneNum" placeholder="Phone Number *">
+            <input type="number" name="txtPhoneNum" placeholder="Phone Number *" required>
         </div>
         <div class="row" style="display: flex;">
-            <label for="rdGender">
-                <input type="radio" name="rdGender" id="rdGender"> &nbsp;Male
-            </label>
-            <label for="rdGender">
-                <input type="radio" checked name="rdGender" id="rdGender"> &nbsp;Female
-            </label>
-            <label for="rdGender">
-                <input type="radio" checked name="rdGender" id="rdGender"> &nbsp;Not given
-            </label>
+            <label><input type="radio" name="rdGender" value="Male"> Male</label>
+            <label><input type="radio" name="rdGender" value="Female"> Female</label>
+            <label><input type="radio" name="rdGender" value="Not given" checked> Not given</label>
         </div>
         <div class="row">
-            
-            <input type="password" name="txtPassword" id="txtPassword" placeholder="Password *"
-             >
+            <input type="password" name="txtPassword" placeholder="Password *" required>
         </div>
         <div class="row">
-            
-            <input type="password" name="txtConfirm" id="txtConfirm" placeholder="Confirm your password *">
+            <input type="password" name="txtPassword_confirmation" placeholder="Confirm Password *" required>
         </div>
-        <br>
-        <hr>
-        <br>
-        <input type="button" value="Sign Up" name="buttonSubmit" id="buttonSubmit">
+
+        <br><hr><br>
+
+        <input type="submit" value="Sign Up">
     </form>
+
 </body>
 </html>
 <script src="{{ asset('js/account_validation.js') }}"></script>
