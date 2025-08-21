@@ -16,7 +16,7 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Margherita',
                 'price' => 9.99,
                 'description' => 'Classic pizza with tomato sauce, mozzarella, and fresh basil.',
-                'image' => 'image/margherita.jpg',
+                'image' => 'image/pizza/margherita.png',
                 'category_id' => 1, // Bestsellers
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -25,7 +25,7 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Pepperoni',
                 'price' => 11.99,
                 'description' => 'Tomato sauce, mozzarella, and double pepperoni.',
-                'image' => 'image/pepperoni.jpg',
+                'image' => 'image/pizza/pepperoni.png',
                 'category_id' => 3, // Carnivores
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -34,7 +34,7 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Veg Extravaganza',
                 'price' => 10.99,
                 'description' => 'Tomato sauce, mozzarella, mushrooms, bell peppers, onions, and olives.',
-                'image' => 'image/veg_extravaganza.jpg',
+                'image' => 'image/pizza/veg_extravaganza.png',
                 'category_id' => 2, // Vegetarian
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -43,7 +43,7 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Philly Cheese Steak Pizza',
                 'price' => 12.99,
                 'description' => 'Steak, mozzarella, onions, peppers, and mushrooms with a creamy cheese sauce.',
-                'image' => 'image/philly_cheese_steak.jpg',
+                'image' => 'image/pizza/philly_cheese_steak.png',
                 'category_id' => 4, // Specialty Pizzas
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -52,7 +52,7 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Brooklyn Style Pizza',
                 'price' => 11.49,
                 'description' => 'Thin crust with tomato sauce, mozzarella, pepperoni, and provolone, foldable New York style.',
-                'image' => 'image/brooklyn_style.jpg',
+                'image' => 'image/pizza/brooklyn_style.png',
                 'category_id' => 4, // Specialty Pizzas
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -61,7 +61,7 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Non-Veg Supreme',
                 'price' => 12.49,
                 'description' => 'Tomato sauce, mozzarella, pepperoni, sausage, ham, and bell peppers.',
-                'image' => 'image/non_veg_supreme.jpg',
+                'image' => 'image/pizza/non_veg_supreme.png',
                 'category_id' => 3, // Carnivores
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -70,7 +70,7 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Chicken Fiesta',
                 'price' => 11.99,
                 'description' => 'Grilled chicken, onions, green peppers, and mozzarella with tomato sauce.',
-                'image' => 'image/chicken_fiesta.jpg',
+                'image' => 'image/pizza/chicken_fiesta.png',
                 'category_id' => 3, // Carnivores
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -79,17 +79,8 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Indi Chicken Tikka',
                 'price' => 12.99,
                 'description' => 'Spicy tikka sauce, chicken tikka, onions, and mozzarella.',
-                'image' => 'image/chicken_tikka.jpg',
+                'image' => 'image/pizza/chicken_tikka.png',
                 'category_id' => 4, // Specialty Pizzas
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'product_name' => 'Farmhouse',
-                'price' => 10.49,
-                'description' => 'Tomato sauce, mozzarella, mushrooms, onions, tomatoes, and green peppers.',
-                'image' => 'image/farmhouse.jpg',
-                'category_id' => 2, // Vegetarian
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
@@ -97,7 +88,7 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Cheese Burst Margherita',
                 'price' => 10.99,
                 'description' => 'Cheese burst crust with tomato sauce and extra mozzarella.',
-                'image' => 'image/cheese_burst_margherita.jpg',
+                'image' => 'image/pizza/cheese_burst_margherita.png',
                 'category_id' => 1, // Bestsellers
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -106,17 +97,8 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Hawaiian',
                 'price' => 11.49,
                 'description' => 'Tomato sauce, mozzarella, ham, and pineapple.',
-                'image' => 'image/hawaiian.jpg',
+                'image' => 'image/pizza/hawaiian-pizza.png',
                 'category_id' => 3, // Carnivores
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'product_name' => 'Mexican Green Wave',
-                'price' => 10.99,
-                'description' => 'Tomato sauce, mozzarella, onions, bell peppers, jalapeños, and tomatoes.',
-                'image' => 'image/mexican_green_wave.jpg',
-                'category_id' => 2, // Vegetarian
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
@@ -124,7 +106,7 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Parmesan Stuffed Crust Pizza',
                 'price' => 13.49,
                 'description' => 'Buttery-flavored crust stuffed with parmesan and mozzarella, topped with pepperoni.',
-                'image' => 'image/parmesan_stuffed_crust.jpg',
+                'image' => 'image/pizza/parmesan_stuffed_crust.png',
                 'category_id' => 4, // Specialty Pizzas
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -133,17 +115,8 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Chicken Dominator',
                 'price' => 12.49,
                 'description' => 'Tomato sauce, mozzarella, grilled chicken, and pepper barbecue chicken.',
-                'image' => 'image/chicken_dominator.jpg',
+                'image' => 'image/pizza/chicken-dominator.png',
                 'category_id' => 3, // Carnivores
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'product_name' => 'Peppy Paneer',
-                'price' => 10.99,
-                'description' => 'Spicy tomato sauce, mozzarella, paneer, red paprika, and bell peppers.',
-                'image' => 'image/peppy_paneer.jpg',
-                'category_id' => 2, // Vegetarian
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
@@ -151,7 +124,7 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Rachel’s Sweet Buffalo',
                 'price' => 12.99,
                 'description' => 'New York style crust with tomato sauce, pepperoni, bacon, pineapple, and hot buffalo sauce.',
-                'image' => 'image/sweet_buffalo.jpg',
+                'image' => 'image/pizza/sweet_buffalo.png',
                 'category_id' => 4, // Specialty Pizzas
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -160,7 +133,7 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Hannah’s Alfredo Veggie Melt',
                 'price' => 11.49,
                 'description' => 'Thin crust with alfredo sauce, spinach, feta, green peppers, onions, and mushrooms.',
-                'image' => 'image/alfredo_veggie_melt.jpg',
+                'image' => 'image/pizza/alfredo_veggie_melt.png',
                 'category_id' => 2, // Vegetarian
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -169,17 +142,8 @@ class ProductSeeder extends Seeder
                 'product_name' => 'MeatZZa',
                 'price' => 12.99,
                 'description' => 'Tomato sauce, mozzarella, pepperoni, sausage, ham, and beef.',
-                'image' => 'image/meatzza.jpg',
+                'image' => 'image/pizza/meatzza.png',
                 'category_id' => 3, // Carnivores
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'product_name' => 'Double Cheese Margherita',
-                'price' => 10.49,
-                'description' => 'Tomato sauce with extra mozzarella and cheddar cheese.',
-                'image' => 'image/double_cheese_margherita.jpg',
-                'category_id' => 1, // Bestsellers
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
@@ -187,17 +151,8 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Chicken Sausage',
                 'price' => 11.99,
                 'description' => 'Tomato sauce, mozzarella, and chicken sausage.',
-                'image' => 'image/chicken_sausage.jpg',
+                'image' => 'image/pizza/chicken_sausage.png',
                 'category_id' => 3, // Carnivores
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'product_name' => 'Veggie Paradise',
-                'price' => 10.49,
-                'description' => 'Tomato sauce, mozzarella, baby corn, black olives, and bell peppers.',
-                'image' => 'image/veggie_paradise.jpg',
-                'category_id' => 2, // Vegetarian
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
@@ -205,17 +160,8 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Buffalo Chicken Pizza',
                 'price' => 12.49,
                 'description' => 'Buffalo sauce, mozzarella, grilled chicken, and onions.',
-                'image' => 'image/buffalo_chicken.jpg',
+                'image' => 'image/pizza/buffalo_chicken.png',
                 'category_id' => 4, // Specialty Pizzas
-                'created_at' => now(),
-                'updated_at' => now(),
-            ],
-            [
-                'product_name' => 'Indi Tandoori Paneer',
-                'price' => 11.99,
-                'description' => 'Tandoori sauce, mozzarella, paneer, onions, and bell peppers.',
-                'image' => 'image/tandoori_paneer.jpg',
-                'category_id' => 2, // Vegetarian
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
@@ -223,7 +169,7 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Pepper Barbecue & Onion',
                 'price' => 11.49,
                 'description' => 'Barbecue sauce, mozzarella, pepper barbecue chicken, and onions.',
-                'image' => 'image/pepper_barbecue_onion.jpg',
+                'image' => 'image/pizza/pepper_barbecue_onion.png',
                 'category_id' => 3, // Carnivores
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -232,7 +178,7 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Cheese & Corn',
                 'price' => 10.49,
                 'description' => 'Tomato sauce, mozzarella, sweet corn, and extra cheese.',
-                'image' => 'image/cheese_corn.jpg',
+                'image' => 'image/pizza/cheese_corn.png',
                 'category_id' => 2, // Vegetarian
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -242,7 +188,7 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Fried Chicken Thigh',
                 'price' => 0.99,
                 'description' => 'Crispy fried chicken thigh, perfect as a side.',
-                'image' => 'image/side_dishes/fried_chicken_thigh.jpg',
+                'image' => 'image/side_dishes/fried_chicken_thigh.png',
                 'category_id' => 5, // Sides
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -251,7 +197,7 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Fried Chicken Wing',
                 'price' => 0.99,
                 'description' => 'Juicy fried chicken wing with a crispy coating.',
-                'image' => 'image/side_dishes/fried_chicken_wing.jpg',
+                'image' => 'image/side_dishes/fried_chicken_wing.png',
                 'category_id' => 5, // Sides
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -278,7 +224,7 @@ class ProductSeeder extends Seeder
                 'product_name' => 'Garlic Bread',
                 'price' => 1.99,
                 'description' => 'Warm garlic bread with a buttery spread.',
-                'image' => 'image/side_dishes/garlic_bread.jpg',
+                'image' => 'image/side_dishes/garlic_bread.png',
                 'category_id' => 5, // Sides
                 'created_at' => now(),
                 'updated_at' => now(),
