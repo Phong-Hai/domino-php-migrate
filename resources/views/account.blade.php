@@ -34,6 +34,8 @@
                 <h1>Welcome, {{ auth()->user()->name }}!</h1>
                 <p>You have successfully logged in.</p>
                 <a href="{{ route('menu') }}">Browse Our Menu</a>
+                <br/>
+                <a href="{{ route('logout') }}">LogOut</a>
             </div>
         @else
             {{-- User is a guest, show login/registration forms --}}

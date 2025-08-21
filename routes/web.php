@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MenuController;
 use App\Models\Category;
 
-use App\Http\Controllers\AuthController; // or your controller
+use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\UserController;
 
 Route::get('/', function () {
@@ -31,3 +31,5 @@ Route::get('/account', function () {
 Route::post('/signup', [UserController::class, 'signup'])->name('signup');
 Route::post('/login', [UserController::class, 'login'])->name('login');
 Route::get('/logout', [UserController::class, 'logout'])->name('logout');
+
+Route::post('/invoices', [InvoiceController::class, 'post']);

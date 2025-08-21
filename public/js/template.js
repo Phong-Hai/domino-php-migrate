@@ -183,6 +183,12 @@ function clearCart() {
     }
 }
 
+function clearCartSilent() {
+    localStorage.removeItem('cart');
+    updateCartCount();
+    displayCartItems();
+}
+
 function showAddToCartMessage(itemName) {
     let notification = document.getElementById('cart-notification');
     if (!notification) {
@@ -216,7 +222,31 @@ function showAddToCartMessage(itemName) {
 function checkout() {
     // alert('Checkout functionality would be implemented here!\nTotal items: ' +
     //     JSON.parse(localStorage.getItem('cart')).reduce((sum, item) => sum + item.quantity, 0));
-    generatePrintableOrder(); // Call the new function
+    dbWriteInvoices();
+}
+
+function dbWriteInvoices() {
+    const cart = getCart();
+
+    fetch("/invoices", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
+        },
+        body: JSON.stringify({ cart: cart })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert("Invoice created successfully!");
+            generatePrintableOrder(data.invoice_name);
+        } else {
+            alert("Failed to create invoice.");
+        }
+    })
+    .catch(error => console.error("Error:", error));
 }
 
 function getCart() {
@@ -235,7 +265,7 @@ function getCartItemCount() {
 
 
 // New function to generate printable order
-function generatePrintableOrder() {
+function generatePrintableOrder(invoiceName) {
     const cart = getCart();
     const total = getCartTotal();
 
@@ -274,6 +304,7 @@ function generatePrintableOrder() {
             <div class="receipt-header">
                 <img src="image/domino_logo.png" width="80px" height="80px" alt="Domino's Pizza Logo">
                 <h1>Order Receipt</h1>
+                <p>Invoice: ${invoiceName}</p>
                 <p>Thank you for your order!</p>
                 <p>Order Date: ${new Date().toLocaleDateString()}</p>
                 <p>Order Time: ${new Date().toLocaleTimeString()}</p>
@@ -323,4 +354,5 @@ function generatePrintableOrder() {
     printWindow.document.close();
     printWindow.focus();
     printWindow.print();
+    clearCartSilent(); 
 }

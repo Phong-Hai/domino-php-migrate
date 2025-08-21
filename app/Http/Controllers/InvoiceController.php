@@ -7,23 +7,27 @@ use Illuminate\Http\Request;
 
 class InvoiceController extends Controller
 {
-    public function store(Request $request)
+    public function post(Request $request)
     {
-        $username = $request->username;
         $cart = $request->cart;
+        $invoiceName = 'INV-' . time();
 
         foreach ($cart as $item) {
             Invoice::create([
-                'invoices_name' => 'INV-' . time(), // auto-generate invoice name
-                'username' => $username,
-                'product' => $item['product'],
-                'qty' => $item['qty'],
+                'invoices_name' => $invoiceName,
+                'username' => 'General Customer',
+                'product' => $item['name'],
+                'qty' => $item['quantity'],     
                 'price' => $item['price'],
-                'total' => $item['qty'] * $item['price'],
+                'total' => $item['quantity'] * $item['price'],
                 'date' => now()->format('Y-m-d'),
             ]);
         }
 
-        return response()->json(['success' => true, 'message' => 'Invoice saved']);
+        return response()->json([
+        'success' => true,
+        'message' => 'Invoice saved',
+        'invoice_name' => $invoiceName
+        ]);
     }
 }
