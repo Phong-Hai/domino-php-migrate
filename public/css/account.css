@@ -96,6 +96,7 @@ body {
     outline: none;
     font-size: 16px;
 }
+<<<<<<< Updated upstream
 
 .account-form .row i {
     position: absolute;
@@ -103,6 +104,71 @@ body {
     top: 50%;
     transform: translateY(-50%);
     color: #0b648f;
+=======
+#registrationForm input[type="number"]::-webkit-inner-spin-button,
+    #registrationForm input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+#registrationForm input[type=radio] {
+    width: 20px; height: 20px; padding: 0;
+    accent-color: #0b648f;
+    transition: all ease-in-out 200ms;
+}
+#registrationForm input[type=radio]::after{
+   opacity: 0;
+}
+#registrationForm label {
+    justify-content: start; text-align: left; gap: 5px;
+    width: 50%; display: flex;
+    align-items: center;
+}
+#registrationForm input[type="submit"] {
+    padding: 10px; color: white;
+    font-size: 18px; font-weight: bold;
+    background-color: #0b648f; border-radius: 5px;
+    cursor: pointer;
+    transition: all ease-in-out 200ms;
+    width: 40%;
+    translate: -50%;
+    margin-left: 50%;
+}
+#registrationForm input[type="submit"]:hover{
+    background-color: #094d6f;
+}
+#registrationForm input[type="submit"]:active{
+    scale: 0.97;
+}
+#txtEmail {
+    background-image: url("../image/mail.png");
+    background-size: 20px;
+    background-repeat: no-repeat;
+    background-position: 15px center;
+}
+#txtName {
+    background-image: url("../image/user.png");
+    background-size: 20px;
+    background-repeat: no-repeat;
+    background-position: 15px center;
+}
+#txtPhoneNum{
+    background-image: url("../image/phonenumber.png");
+    background-size: 23px;
+    background-repeat: no-repeat;
+    background-position: 15px center;
+}
+#txtPassword {
+    background-image: url("../image/padlock.png");
+    background-size: 20px;
+    background-repeat: no-repeat;
+    background-position: 15px center;
+}
+#txtConfirm {
+    background-image: url("../image/security-access.png");
+    background-size: 20px;
+    background-repeat: no-repeat;
+    background-position: 15px center;
+>>>>>>> Stashed changes
 }
 
 /* Specific styling for the gender radios */
