@@ -17,3 +17,7 @@ Route::get('/contact', function () {
 Route::get('/menu', function () {
     return view('menu');
 })->name('menu');
+
+Route::get('/account', function () {
+    return view('account');
+})->name('account');
