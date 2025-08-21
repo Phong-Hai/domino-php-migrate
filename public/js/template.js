@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     updateCartCount();
 
-    if (window.location.pathname.includes('cart.html')) {
+    if (window.location.pathname.includes('cart')) {
         displayCartItems();
     }
 
@@ -95,7 +95,7 @@ function displayCartItems() {
             <div class="empty-cart">
                 <h2>Your cart is empty</h2>
                 <p>Add some delicious items to get started!</p>
-                <a href="menu.html"><button class="start-order-btn">Start Order Here</button></a>
+                <a href="menu"><button class="start-order-btn">Start Order Here</button></a>
             </div>
         `;
         return;
@@ -137,7 +137,7 @@ function displayCartItems() {
                 <div class="total-section">
                     <h2>Total: $${total.toFixed(2)}</h2>
                     <div class="cart-actions">
-                        <button class="continue-shopping" onclick="window.location.href='menu.html'">Continue Shopping</button>
+                        <button class="continue-shopping" onclick="window.location.href='menu'">Continue Shopping</button>
                         <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
                         <button class="clear-cart-btn" onclick="clearCart()">Clear Cart</button>
                     </div>
