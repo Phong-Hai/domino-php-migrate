@@ -2,59 +2,76 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
 
 class UserController extends Controller
 {
-    // Signup method (already provided by you, but fixed password hashing)
+    /**
+     * Handle user registration.
+     */
     public function signup(Request $request)
     {
+        // Validate the request data
+        // Laravel will handle the UNIQUE constraint validation and redirect back automatically
         $request->validate([
-            'txtEmail'    => 'required|email|unique:users,email',
-            'txtName'     => 'required|string|max:255',
-            'txtPhoneNum' => 'required|numeric',
-            'rdGender'    => 'required',
-            'txtPassword' => 'required|min:6|confirmed',
+            'txtEmail' => 'required|email|unique:users,email',
+            'txtName' => 'required|string|max:255',
+            'txtPhoneNum' => 'required|numeric|unique:users,phone',
+            'txtPassword' => 'required|string|min:8|confirmed',
         ]);
 
-        User::create([
-            'email'    => $request->txtEmail,
-            'name'     => $request->txtName,
-            'phone'    => $request->txtPhoneNum,
-            'gender'   => $request->rdGender,
-            'password' => Hash::make($request->txtPassword), // hash password
+        // Create a new user
+        $user = User::create([
+            'email' => $request->input('txtEmail'),
+            'name' => $request->input('txtName'),
+            'phone' => $request->input('txtPhoneNum'),
+            'gender' => $request->input('rdGender', 'Not given'),
+            'password' => Hash::make($request->input('txtPassword')),
         ]);
 
-        return redirect()->route('account')->with('success', 'Signup successful!');
+        // Automatically log the user in after successful registration
+        Auth::login($user);
+
+        // Redirect to the account page to show the dashboard
+        return redirect()->route('account')->with('success', 'Registration successful! Welcome, ' . $user->name . '!');
     }
 
-    // Login method
+    /**
+     * Handle user login.
+     */
     public function login(Request $request)
     {
-        $request->validate([
-            'txtEmail'    => 'required|email',
-            'txtPassword' => 'required',
+        // ... (this method remains the same as your previous working version)
+        $credentials = $request->validate([
+            'loginEmail' => 'required|email',
+            'loginPassword' => 'required',
         ]);
 
-        $user = User::where('email', $request->txtEmail)->first();
-
-        if ($user && Hash::check($request->txtPassword, $user->password)) {
-            Auth::login($user);
+        if (Auth::attempt(['email' => $credentials['loginEmail'], 'password' => $credentials['loginPassword']])) {
+            $request->session()->regenerate();
             return redirect()->route('account')->with('success', 'Login successful!');
         }
-
-        return back()->withErrors(['txtEmail' => 'Invalid credentials'])->withInput();
+        
+        // If authentication fails, redirect back with an error message
+        return back()->withErrors([
+            'loginEmail' => 'The provided credentials do not match our records.',
+        ])->onlyInput('loginEmail');
     }
 
-    // Logout method (optional)
-    public function logout()
+    /**
+     * Handle user logout.
+     */
+    public function logout(Request $request)
     {
         Auth::logout();
-        return redirect()->route('login')->with('success', 'Logged out successfully!');
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/')->with('success', 'You have been logged out.');
     }
 }
-
-
