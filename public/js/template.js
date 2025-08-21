@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     updateCartCount();
 
-    if (window.location.pathname.includes('cart.html')) {
+    if (window.location.pathname.includes('cart')) {
         displayCartItems();
     }
 
