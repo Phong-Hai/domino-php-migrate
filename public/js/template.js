@@ -95,7 +95,7 @@ function displayCartItems() {
             <div class="empty-cart">
                 <h2>Your cart is empty</h2>
                 <p>Add some delicious items to get started!</p>
-                <a href="menu.html"><button class="start-order-btn">Start Order Here</button></a>
+                <a href="menu"><button class="start-order-btn">Start Order Here</button></a>
             </div>
         `;
         return;
