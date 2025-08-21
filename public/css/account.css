@@ -1,105 +1,154 @@
 * {
-    margin: 0; padding: 0; box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
+
 body {
-    padding: 20px; letter-spacing: 1px;
-    font-family: sans-serif; font-size: 15px;
+    padding: 20px;
+    letter-spacing: 1px;
+    font-family: sans-serif;
+    font-size: 15px;
+    background-color: #f4f4f4; /* Added a light background color */
 }
-#domino_logo{
-    height: 130px;
-    margin-left: 50%;
-    translate: -50%;
-}
-#registrationForm {
-    width: 800px; margin: 0 auto; padding: 10px 20px 20px 20px;
+
+/* Main container for the forms */
+.account-container {
+    width: 800px;
+    margin: 0 auto;
+    padding: 20px;
     background-color: white;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    box-shadow: 1px 1px 10px 0.05px #d6d6d6; border-radius: 5px;
+    box-shadow: 1px 1px 10px 0.05px #d6d6d6;
+    border-radius: 5px;
+    text-align: center;
 }
-#registrationForm p{ 
-    text-align: center; font-size: 9px;
-    width: 100%;
-    color: black; font-weight: normal; 
-    padding: 8px; border-radius: 5px;
+
+#domino_logo {
+    height: 130px;
     margin-bottom: 10px;
 }
-#registrationForm h3 { 
-    text-align: center; font-size: 30px; margin-bottom: 5px;
+
+.account-container p {
+    font-size: 9px;
     width: 100%;
-    color: #0b648f; font-weight: normal; 
-    padding: 8px; text-transform: uppercase; border-radius: 5px;
-}
-#registrationForm .row { 
-    padding: 10px 0;  width: 100%; 
+    color: black;
+    font-weight: normal;
+    padding: 8px;
+    border-radius: 5px;
+    margin-bottom: 20px;
 }
 
-#registrationForm input {
-    width: 100%; padding: 10px 10px 10px 70px; border-radius: 6px;
-    border: 1px solid grey; outline: none;
+/* Form toggle buttons container */
+.form-toggle-buttons {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.form-toggle-buttons button {
+    width: 50%;
+    padding: 10px 0;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    background-color: #e9e9e9;
+    color: #333;
+    transition: all 0.2s ease-in-out;
+}
+
+.form-toggle-buttons .active-btn {
+    background-color: #0b648f;
+    color: white;
+}
+
+/* Form styles */
+.account-form {
+    padding: 10px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: all 0.5s ease-in-out;
+}
+
+.account-form.hidden-form {
+    display: none;
+    opacity: 0;
+}
+
+.account-form h3 {
+    text-align: center;
+    font-size: 30px;
+    margin: 5px 0;
+    color: #0b648f;
+    font-weight: normal;
+    text-transform: uppercase;
+}
+
+.account-form .row {
+    padding: 10px 0;
+    position: relative;
+}
+
+.account-form .row input {
+    width: 100%;
+    padding: 10px 10px 10px 45px; /* Adjust padding for icons */
+    border-radius: 6px;
+    border: 1px solid grey;
+    outline: none;
     font-size: 16px;
 }
-#registrationForm input[type="number"]::-webkit-inner-spin-button,
-    #registrationForm input[type="number"]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-#registrationForm input[type=radio] {
-    width: 20px; height: 20px; padding: 0;
-    accent-color: #0b648f;
-    transition: all ease-in-out 200ms;
-}
-#registrationForm input[type=radio]::after{
-   opacity: 0;
-}
-#registrationForm label {
-    justify-content: start; text-align: left; gap: 5px;
-    width: 50%; display: flex;
-    align-items: center;
-}
-#registrationForm input[type="button"] {
-    padding: 10px; color: white;
-    font-size: 18px; font-weight: bold;
-    background-color: #0b648f; border-radius: 5px;
-    cursor: pointer;
-    transition: all ease-in-out 200ms;
-    width: 40%;
-    translate: -50%;
-    margin-left: 50%;
-}
-#registrationForm input[type="button"]:hover{
-    background-color: #094d6f;
-}
-#registrationForm input[type="button"]:active{
-    scale: 0.97;
-}
-#txtEmail {
-    background-image: url("../image/mail.png");
-    background-size: 20px;
-    background-repeat: no-repeat;
-    background-position: 15px center;
-}
-#txtName {
-    background-image: url("../image/user.png");
-    background-size: 20px;
-    background-repeat: no-repeat;
-    background-position: 15px center;
-}
-#txtPhoneNum{
-    background-image: url("../image/phonenumber.png");
-    background-size: 23px;
-    background-repeat: no-repeat;
-    background-position: 15px center;
-}
-#txtPassword {
-    background-image: url("../image/padlock.png");
-    background-size: 20px;
-    background-repeat: no-repeat;
-    background-position: 15px center;
-}
-#txtConfirm {
-    background-image: url("../image/security-access.png");
-    background-size: 20px;
-    background-repeat: no-repeat;
-    background-position: 15px center;
+
+.account-form .row i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #0b648f;
 }
 
+/* Specific styling for the gender radios */
+.gender-options {
+    display: flex;
+    justify-content: space-around;
+}
+
+.gender-options label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.gender-options input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #0b648f;
+}
+
+/* Input submit buttons */
+.account-form input[type="submit"] {
+    width: 40%;
+    padding: 10px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #0b648f;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.account-form input[type="submit"]:hover {
+    background-color: #094d6f;
+}
+
+.account-form input[type="submit"]:active {
+    transform: scale(0.97);
+}
+
+.error-msg {
+    color: red;
+    font-size: 13px;
+    display: block;
+    margin-top: 5px;
+    text-align: left;
+}

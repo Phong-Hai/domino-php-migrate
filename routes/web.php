@@ -29,3 +29,5 @@ Route::get('/account', function () {
 })->name('account');
 
 Route::post('/signup', [UserController::class, 'signup'])->name('signup');
+Route::post('/login', [UserController::class, 'login'])->name('login');
+Route::get('/logout', [UserController::class, 'logout'])->name('logout');

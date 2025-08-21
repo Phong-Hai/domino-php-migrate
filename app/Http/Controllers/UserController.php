@@ -5,12 +5,13 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
+    // Signup method (already provided by you, but fixed password hashing)
     public function signup(Request $request)
     {
-        // Step 1: Validate input
         $request->validate([
             'txtEmail'    => 'required|email|unique:users,email',
             'txtName'     => 'required|string|max:255',
@@ -19,17 +20,41 @@ class UserController extends Controller
             'txtPassword' => 'required|min:6|confirmed',
         ]);
 
-        // Step 2: Insert into database
         User::create([
             'email'    => $request->txtEmail,
             'name'     => $request->txtName,
             'phone'    => $request->txtPhoneNum,
             'gender'   => $request->rdGender,
-            'password' => $request->txtPassword, // will be auto-hashed
+            'password' => Hash::make($request->txtPassword), // hash password
         ]);
 
-
-        // Step 3: Redirect back with success
         return redirect()->route('account')->with('success', 'Signup successful!');
     }
+
+    // Login method
+    public function login(Request $request)
+    {
+        $request->validate([
+            'txtEmail'    => 'required|email',
+            'txtPassword' => 'required',
+        ]);
+
+        $user = User::where('email', $request->txtEmail)->first();
+
+        if ($user && Hash::check($request->txtPassword, $user->password)) {
+            Auth::login($user);
+            return redirect()->route('account')->with('success', 'Login successful!');
+        }
+
+        return back()->withErrors(['txtEmail' => 'Invalid credentials'])->withInput();
+    }
+
+    // Logout method (optional)
+    public function logout()
+    {
+        Auth::logout();
+        return redirect()->route('login')->with('success', 'Logged out successfully!');
+    }
 }
+
+
