@@ -6,6 +6,7 @@
     <title>Menu</title>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('css/menu.css') }}">
+    <link rel="icon" type="image/png" href="{{ asset('image/domino_logo.png') }}">
     <script src="{{ asset('js/template.js') }}" defer></script>
     <script src="{{ asset('js/menu.js') }}" defer></script>
 </head>
