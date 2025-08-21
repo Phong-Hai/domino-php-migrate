@@ -1,12 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-<<<<<<< Updated upstream
 use App\Http\Controllers\MenuController;
 use App\Models\Category;
-=======
 use App\Http\Controllers\AccountController;
->>>>>>> Stashed changes
 
 Route::get('/', function () {
     return view('index');
@@ -28,17 +25,9 @@ Route::get('/menu', function () {
 Route::get('/account', function () {
     return view('account');
 })->name('account');
-<<<<<<< Updated upstream
-=======
-
-// Show account page
-Route::get('/account', function () {
-    return view('account');
-})->name('account');
 
 Route::get('/account', [AccountController::class, 'index'])->name('account');
 
 Route::post('/login', [AccountController::class, 'login'])->name('login');
 Route::post('/signup', [AccountController::class, 'signup'])->name('signup');
 Route::post('/logout', [AccountController::class, 'logout'])->name('logout');
->>>>>>> Stashed changes
