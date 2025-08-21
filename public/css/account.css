@@ -96,7 +96,6 @@ body {
     outline: none;
     font-size: 16px;
 }
-<<<<<<< Updated upstream
 
 .account-form .row i {
     position: absolute;
@@ -104,7 +103,8 @@ body {
     top: 50%;
     transform: translateY(-50%);
     color: #0b648f;
-=======
+}
+
 #registrationForm input[type="number"]::-webkit-inner-spin-button,
     #registrationForm input[type="number"]::-webkit-outer-spin-button {
       -webkit-appearance: none;
@@ -168,7 +168,6 @@ body {
     background-size: 20px;
     background-repeat: no-repeat;
     background-position: 15px center;
->>>>>>> Stashed changes
 }
 
 /* Specific styling for the gender radios */

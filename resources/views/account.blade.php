@@ -54,12 +54,10 @@
                 <hr>
                 <br>
                 <div class="row">
-                    <i class="fa-solid fa-envelope"></i>
-                    <input type="email" id="loginEmail" name="loginEmail" placeholder="Email *" required>
+                    <input type="email" id="txtEmail" name="loginEmail" placeholder="Email *" required>
                 </div>
                 <div class="row">
-                    <i class="fa-solid fa-lock"></i>
-                    <input type="password" id="loginPassword" name="loginPassword" placeholder="Password *" required>
+                    <input type="password" id="txtPassword" name="loginPassword" placeholder="Password *" required>
                 </div>
                 <br><hr><br>
                 <input type="submit" value="Log In">
@@ -74,15 +72,12 @@
                 <hr>
                 <br>
                 <div class="row">
-                    <i class="fa-solid fa-envelope"></i>
                     <input type="email" id="txtEmail" name="txtEmail" placeholder="Email *" required>
                 </div>
                 <div class="row">
-                    <i class="fa-solid fa-user"></i>
                     <input type="text" id="txtName" name="txtName" placeholder="Name *" required>
                 </div>
                 <div class="row">
-                    <i class="fa-solid fa-phone"></i>
                     <input type="number" id="txtPhoneNum" name="txtPhoneNum" placeholder="Phone Number *" required>
                 </div>
                 <div class="row gender-options">
@@ -91,11 +86,9 @@
                     <label><input type="radio" name="rdGender" value="Not given" checked> Not given</label>
                 </div>
                 <div class="row">
-                    <i class="fa-solid fa-lock"></i>
                     <input type="password" id="txtPassword" name="txtPassword" placeholder="Password *" required>
                 </div>
                 <div class="row">
-                    <i class="fa-solid fa-unlock-keyhole"></i>
                     <input type="password" id="txtConfirm" name="txtPassword_confirmation" placeholder="Confirm Password *" required>
                 </div>
                 <br><hr><br>
