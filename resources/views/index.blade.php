@@ -33,7 +33,7 @@
         <div class="cover">
             <img src="{{ asset('image/promo_image/pizza3.jpg') }}">
             <h3>Get Your Domino Now</h3>
-            <a href="menu.html">
+            <a href="menu">
               <button>See Menu</button>
             </a>
         </div>

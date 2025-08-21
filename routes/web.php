@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MenuController;
+use App\Models\Category;
 
 Route::get('/', function () {
     return view('index');
@@ -16,7 +17,8 @@ Route::get('/contact', function () {
 })->name('contact');
 
 Route::get('/menu', function () {
-    return view('menu');
+    $categories = Category::all();
+    return view('menu', compact('categories'));
 })->name('menu');
 
 Route::get('/account', function () {
