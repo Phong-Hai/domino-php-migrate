@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\MenuController;
 
 Route::get('/', function () {
     return view('index');
@@ -14,6 +15,4 @@ Route::get('/contact', function () {
     return view('contact');
 })->name('contact');
 
-Route::get('/menu', function () {
-    return view('menu');
-})->name('menu');
+Route::get('/menu', [MenuController::class, 'index'])->name('menu');
